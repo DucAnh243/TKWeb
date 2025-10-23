@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Carousel 3D vòng tròn</title>
+  <link rel="stylesheet" href="/styles/6551071004_JAVASCRIPT_Câu 20.css">
+</head>
+<body>
+
+  <div class="carousel">
+    <button class="arrow left">&#10094;</button>
+    <div class="carousel__container">
+      <div class="carousel__item"><img src="https://static.vecteezy.com/system/resources/previews/031/858/234/non_2x/a-group-of-dogs-and-a-tiger-sitting-in-the-grass-ai-generated-free-photo.jpg" alt=""></div>
+      <div class="carousel__item"><img src="https://cdn-media.sforum.vn/storage/app/media/thanhhuyen/%E1%BA%A3nh%20%C4%91%E1%BB%99ng%20v%E1%BA%ADt/2/anh-dong-vat-18.jpg" alt=""></div>
+      <div class="carousel__item"><img src="https://www.youngisthan.in/wp-content/uploads/2016/02/sleepy-panda_0-480x400.jpg" alt=""></div>
+      <div class="carousel__item"><img src="https://tse3.mm.bing.net/th/id/OIP.i4nhvFzDZqsQz1iN7bUcqAHaES?cb=12&w=1400&h=812&rs=1&pid=ImgDetMain&o=7&rm=3" alt=""></div>
+      <div class="carousel__item"><img src="https://tse2.mm.bing.net/th/id/OIP.TGIb1VhBH5E1GLOkkB2QngHaEc?cb=12&w=1200&h=720&rs=1&pid=ImgDetMain&o=7&rm=3" alt=""></div>
+      <div class="carousel__item"><img src="https://tse4.mm.bing.net/th/id/OIP.Kmhb5ohcOoawA5j6B_vXOwHaNL?cb=12&w=750&h=1334&rs=1&pid=ImgDetMain&o=7&rm=3" alt=""></div>
+      <div class="carousel__item"><img src="https://th.bing.com/th/id/OIP.nLpOqsFL8TeHMDIBiGjTFgHaEo?o=7&cb=12rm=3&rs=1&pid=ImgDetMain&o=7&rm=3" alt=""></div>
+      <div class="carousel__item"><img src="https://tse2.mm.bing.net/th/id/OIP.MHzsJlH2wK834Kg3gW9M8wHaE8?cb=12&w=600&h=400&rs=1&pid=ImgDetMain&o=7&rm=3" alt=""></div>
+    </div>
+    <button class="arrow right">&#10095;</button>
+  </div>
+
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script>$(document).ready(function(){
+  const $container = $(".carousel__container");
+  const $items = $(".carousel__item");
+  const total = $items.length;
+  const angle = 360 / total;
+  let current = 0;
+
+  $items.each(function(i){
+    const rotation = i * angle;
+    $(this).css("transform", `rotateY(${rotation}deg) translateZ(300px)`);
+  });
+
+  function rotateCarousel() {
+    const rotationY = current * -angle;
+    $container.css("transform", `rotateY(${rotationY}deg)`);
+  }
+
+  $(".right").click(function(){
+    current++;
+    rotateCarousel();
+  });
+
+  $(".left").click(function(){
+    current--;
+    rotateCarousel();
+  });
+
+  setInterval(function(){
+    current++;
+    rotateCarousel();
+  }, 3000);
+});
+</script>
+
+</body>
+</html>

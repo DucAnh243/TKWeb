@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Work To-Dos</title>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <link rel="stylesheet" href="/styles/6551071004_JAVASCRIPT_Câu 21.css">
+</head>
+<body>
+  <h1>WORK TO-DOS</h1>
+  <div id="todo-container">
+    <input type="text" id="todo-input" placeholder="New item...">
+    <button id="add-btn">➕</button>
+    <ul id="todo-list"></ul>
+  </div>
+
+  <script>
+    const $input = $("#todo-input");
+const $addBtn = $("#add-btn");
+const $list = $("#todo-list");
+
+$addBtn.on("click", () => {
+    const text = $input.val().trim(); 
+
+    if (text === "") {
+        return alert("Vui lòng nhập công việc!");
+    }
+
+    const $li = $("<li>").text(text); 
+
+    const $delBtn = $("<button>")
+        .text("X")
+        .addClass("delete-btn");
+
+    $delBtn.on("click", (e) => {
+        e.stopPropagation();
+        $li.remove();
+    });
+
+    $li.on("click", () => {
+        $li.toggleClass("completed");
+    });
+
+    $li.append($delBtn); 
+    $list.append($li); 
+    
+    $input.val("");
+});
+
+$input.on("keypress", (e) => {
+    if (e.key === "Enter") {
+        $addBtn.trigger("click");
+    }
+});
+  </script>
+</body>
+</html>
